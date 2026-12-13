@@ -20,7 +20,7 @@ function Holdings() {
       <section className="relative min-h-[70dvh] overflow-hidden bg-black">
         <Photo path="/fleet/gold.jpg" alt="" className="hero-still absolute inset-0 h-full w-full object-cover object-[center_40%]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/55" />
-        <div className="relative z-10 mx-auto flex min-h-[70dvh] max-w-6xl flex-col justify-between px-5 pt-32 pb-8 md:px-8 md:pt-36">
+        <div className="relative z-10 mx-auto flex min-h-[70dvh] max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow">The book</p>
@@ -35,7 +35,7 @@ function Holdings() {
               </a>
             </div>
           </div>
-          <dl className="grid grid-cols-3 border-t border-white/20">
+          <dl className="divide-y divide-white/20 border-t border-white/20 md:grid md:grid-cols-3 md:divide-y-0">
             <Stat label="Shares held" value={String(totals.count)} />
             <Stat label="Est. monthly" value={`$${Math.round(totals.monthly).toLocaleString()}`} />
             <Stat label="Capital placed" value={`$${totals.invested.toLocaleString()}`} />
@@ -91,7 +91,7 @@ function Holdings() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-white/20 py-5 pr-4 not-first:border-l not-first:pl-4">
+    <div className="flex items-baseline justify-between gap-4 border-white/20 py-3.5 md:block md:border-l md:px-5 md:py-5 md:first:border-l-0 md:first:pl-0">
       <dt className="text-[0.65rem] tracking-[0.18em] text-champagne/80 uppercase">{label}</dt>
       <dd className="mt-2 font-display text-3xl tabular-nums md:text-5xl">{value}</dd>
     </div>

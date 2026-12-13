@@ -23,27 +23,27 @@ export function Cut() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/45" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
 
-        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-32 pb-8 md:px-8 md:pt-36 md:pb-10">
+        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36 md:pb-10">
           <div className="rise max-w-3xl">
             <p className="eyebrow">The cut</p>
-            <h1 className="mt-4 font-display text-6xl leading-[0.88] font-medium tracking-tight md:text-8xl">
+            <h1 className="mt-4 font-display text-5xl leading-[0.88] font-medium tracking-tight md:text-8xl">
               What one cab
               <span className="block italic text-champagne">can clear.</span>
             </h1>
           </div>
 
           <div className="rise d3">
-            <p className="max-w-sm text-sm leading-relaxed text-fg/75">
+            <p className="max-w-sm text-sm leading-relaxed text-fg/90">
               A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
             </p>
-            <dl className="mt-8 grid grid-cols-2 md:grid-cols-4">
+            <dl className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:grid-cols-4 md:divide-y-0">
               {LINES.map(([label, value], i) => (
                 <div
                   key={label}
-                  className={`border-t border-white/20 py-5 ${i % 2 === 0 ? "pr-5" : "border-l pl-5"} md:border-l md:px-6 md:first:border-l-0 md:first:pl-0`}
+                  className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0"
                 >
-                  <dt className="text-[0.65rem] tracking-[0.18em] text-champagne/80 uppercase">{label}</dt>
-                  <dd className={`mt-2 font-display text-3xl tabular-nums md:text-4xl ${i === LINES.length - 1 ? "text-champagne" : ""}`}>
+                  <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
+                  <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LINES.length - 1 ? "text-champagne" : ""}`}>
                     {value}
                   </dd>
                 </div>

@@ -28,10 +28,10 @@ function Atelier() {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/15 to-black/50" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent" />
-        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-32 pb-10 md:px-8 md:pt-36">
+        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36">
           <div className="rise max-w-3xl">
             <p className="eyebrow">Private fleet equity</p>
-            <h1 className="mt-4 font-display text-6xl leading-[0.88] font-medium tracking-tight md:text-8xl">
+          <h1 className="mt-4 font-display text-5xl leading-[0.88] font-medium tracking-tight md:text-8xl">
               A share of the cab.
               <span className="block italic text-champagne">Every fare.</span>
             </h1>
@@ -40,11 +40,11 @@ function Atelier() {
             <p className="max-w-md text-sm leading-relaxed text-fg/80">
               CyberShare allocates individual Cybercabs to retail holders. You own a percentage. You receive that percentage of what the vehicle clears.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/fleet" className="press inline-flex h-12 items-center bg-gold px-7 text-sm font-medium tracking-wide text-bg">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="/fleet" className="press flex h-12 w-full items-center justify-center bg-gold px-7 text-sm font-medium tracking-wide text-bg sm:inline-flex sm:w-auto">
                 VIEW THE ALLOCATION
               </a>
-              <a href="/cut" className="press inline-flex h-12 items-center border border-white/25 px-7 text-sm tracking-wide text-fg">
+              <a href="/cut" className="press flex h-12 w-full items-center justify-center border border-white/25 px-7 text-sm tracking-wide text-fg sm:inline-flex sm:w-auto">
                 THE CUT
               </a>
             </div>
@@ -78,11 +78,11 @@ function Atelier() {
               OPEN THE CUT
             </a>
           </div>
-          <dl className="mt-12 grid grid-cols-2 md:grid-cols-4">
+          <dl className="mt-10 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-4 md:divide-y-0">
             {LEDGER.map(([label, value], i) => (
-              <div key={label} className={`border-t border-white/20 py-5 ${i % 2 === 0 ? "pr-5" : "border-l pl-5"} md:border-l md:px-6 md:first:border-l-0 md:first:pl-0`}>
-                <dt className="text-[0.65rem] tracking-[0.18em] text-champagne/80 uppercase">{label}</dt>
-                <dd className={`mt-2 font-display text-3xl tabular-nums md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>{value}</dd>
+              <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0">
+                <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
+                <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>{value}</dd>
               </div>
             ))}
           </dl>
@@ -115,7 +115,7 @@ function Atelier() {
               placeholder="you@address.com"
               className="h-12 flex-1 border border-white/20 bg-black/35 px-4 text-fg outline-none backdrop-blur-md placeholder:text-muted focus:border-gold"
             />
-            <button type="submit" className="press h-12 bg-gold px-6 text-sm font-medium text-bg">
+            <button type="submit" className="press h-12 w-full bg-gold px-6 text-sm font-medium text-bg sm:w-auto">
               REQUEST A PLACE
             </button>
           </form>
