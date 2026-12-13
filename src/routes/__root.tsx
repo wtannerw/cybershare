@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/shell";
+import { Photo } from "@/lib/photo";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "CyberShare";
@@ -27,12 +28,16 @@ export const Route = createRootRoute({
     ],
   }),
   notFoundComponent: () => (
-    <Shell>
-      <main className="mx-auto max-w-6xl px-5 pt-40 pb-16">
-        <p className="eyebrow">Missing page</p>
-        <h1 className="mt-4 font-display text-5xl">This page is not in the book.</h1>
-        <a href="/" className="press mt-8 inline-flex h-12 items-center bg-gold px-7 text-sm font-medium text-bg">ATELIER</a>
-      </main>
+    <Shell tone="hero">
+      <section className="relative flex min-h-dvh items-end overflow-hidden bg-black">
+        <Photo path="/fleet/gold.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_40%]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/55" />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 md:px-8">
+          <p className="eyebrow">Missing page</p>
+          <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl">Not in the book.</h1>
+          <a href="/" className="press mt-8 inline-flex h-12 items-center bg-gold px-7 text-sm font-medium text-bg">ATELIER</a>
+        </div>
+      </section>
     </Shell>
   ),
   component: () => (
