@@ -15,11 +15,15 @@ export function Cut() {
         </p>
 
         <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
-          <Photo
-            path="/fleet/cut.jpg"
-            alt="Champagne Cybercab on a wet street at night"
-            className="h-72 w-full object-cover md:h-full md:min-h-80"
-          />
+          <div className="relative h-72 overflow-hidden md:h-auto md:min-h-80">
+            <Photo
+              path="/fleet/cut.jpg"
+              alt="Champagne Cybercab on a wet street at night"
+              className="hero-still absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/50 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-bg/25" />
+          </div>
           <dl className="glass divide-y divide-line px-6">
           {[
             ["Gross ride revenue", "$6,500"],
