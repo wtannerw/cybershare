@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
+import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/cut")({ component: Cut });
 
@@ -13,7 +14,13 @@ export function Cut() {
           A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
         </p>
 
-        <dl className="glass mt-12 divide-y divide-line px-6 md:max-w-xl">
+        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+          <Photo
+            path="/fleet/cut.jpg"
+            alt="Champagne Cybercab on a wet street at night"
+            className="h-72 w-full object-cover md:h-full md:min-h-80"
+          />
+          <dl className="glass divide-y divide-line px-6">
           {[
             ["Gross ride revenue", "$6,500"],
             ["Network fee, assumed 30%", "− $1,950"],
@@ -25,7 +32,8 @@ export function Cut() {
               <dd className="font-display text-2xl tabular-nums">{v}</dd>
             </div>
           ))}
-        </dl>
+          </dl>
+        </div>
 
         <div className="mt-14 border-t border-line pt-10">
           <p className="text-sm tracking-widest text-gold uppercase">Five percent of Aureum 001</p>
