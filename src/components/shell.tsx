@@ -17,8 +17,8 @@ export function Shell({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <div className="min-h-dvh text-fg" data-tone={tone}>
-      <header className="fixed inset-x-3 top-3 z-30 md:inset-x-6 md:top-5">
-        <div className="glass mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 md:px-6">
+      <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-bg via-bg/85 to-transparent pb-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
           <a href="/" className="font-display text-2xl tracking-tight text-fg">
             CyberShare
           </a>
