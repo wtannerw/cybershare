@@ -71,7 +71,7 @@ function PurchaseForm({
             <p className="mt-4 text-sm text-muted">
               You hold <span className="text-fg tabular-nums">{owned}</span> of {cab.shares.toLocaleString()}. {available.toLocaleString()} remain.
             </p>
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex items-center gap-3">
               <button
                 type="button"
                 className="press inline-flex h-12 w-12 shrink-0 items-center justify-center border border-white/25 text-xl disabled:opacity-30"
@@ -88,7 +88,7 @@ function PurchaseForm({
                 disabled={available < 1}
                 onChange={(event) => setDraft(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
                 onBlur={() => setDraft(String(shares))}
-                className="min-w-16 flex-1 bg-transparent text-center font-display text-4xl tabular-nums text-fg outline-none"
+                className="w-24 border-b border-white/30 bg-transparent text-center font-display text-4xl tabular-nums text-fg outline-none"
               />
               <button
                 type="button"
