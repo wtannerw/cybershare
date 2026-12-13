@@ -14,28 +14,26 @@ export function Cut() {
           A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
         </p>
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
-          <div className="relative h-72 overflow-hidden md:h-auto md:min-h-80">
-            <Photo
-              path="/fleet/cut.jpg"
-              alt="Champagne Cybercab on a wet street at night"
-              className="hero-still absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/50 via-transparent to-transparent" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-bg/25" />
-          </div>
-          <dl className="glass divide-y divide-line px-6">
-          {[
-            ["Gross ride revenue", "$6,500"],
-            ["Network fee, assumed 30%", "− $1,950"],
-            ["Insurance, energy, care", "− $1,200"],
-            ["Distributable to holders", "$3,350"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between py-4">
-              <dt className="text-sm text-muted">{k}</dt>
-              <dd className="font-display text-2xl tabular-nums">{v}</dd>
-            </div>
-          ))}
+        <div className="relative mt-12 min-h-[34rem] overflow-hidden md:min-h-[42rem]">
+          <Photo
+            path="/fleet/cut.jpg"
+            alt="Champagne Cybercab on a wet street at night"
+            className="hero-still absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/70 via-bg/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/20" />
+          <dl className="relative z-10 m-4 max-w-xl divide-y divide-line border border-white/10 bg-bg/25 px-6 backdrop-blur-md md:m-8">
+            {[
+              ["Gross ride revenue", "$6,500"],
+              ["Network fee, assumed 30%", "− $1,950"],
+              ["Insurance, energy, care", "− $1,200"],
+              ["Distributable to holders", "$3,350"],
+            ].map(([k, v]) => (
+              <div key={k} className="flex items-baseline justify-between py-4">
+                <dt className="text-sm text-muted">{k}</dt>
+                <dd className="font-display text-2xl tabular-nums">{v}</dd>
+              </div>
+            ))}
           </dl>
         </div>
 
