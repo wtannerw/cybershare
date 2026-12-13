@@ -27,7 +27,7 @@ function Holdings() {
         <div className="relative z-10 flex min-h-dvh flex-col justify-end px-5 pt-36 pb-10 md:px-12 md:pb-14">
           <a
             href={withHeld("/fleet", held)}
-            className="absolute top-28 right-5 text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase hover:text-fg md:right-12"
+            className="hairline absolute top-28 right-5 text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase md:right-12"
           >
             VEHICLES
           </a>

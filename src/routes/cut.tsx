@@ -39,7 +39,7 @@ export function Cut() {
             <p className="max-w-sm text-sm leading-relaxed text-fg/90">
               A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
             </p>
-            <dl className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:grid-cols-4 md:divide-y-0">
+            <dl className="ledger mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:grid-cols-4 md:divide-y-0">
               {LINES.map(([label, value], i) => (
                 <div
                   key={label}

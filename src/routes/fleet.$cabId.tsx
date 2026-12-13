@@ -66,7 +66,7 @@ function PurchaseForm({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/45" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36 md:pb-10">
-          <a href={withHeld("/fleet", held)} className="text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase">← THE BOOK</a>
+          <a href={withHeld("/fleet", held)} className="hairline text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase">← THE BOOK</a>
           <div>
             <p className="eyebrow">{cab.status} · {cab.city}</p>
             <h1 className="mt-3 font-display text-5xl leading-[0.9] md:text-8xl">{cab.name}</h1>
@@ -104,7 +104,7 @@ function PurchaseForm({
               </button>
               <span className="text-[0.62rem] tracking-[0.16em] text-muted uppercase">shares</span>
             </div>
-            <dl className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:max-w-3xl md:grid-cols-3 md:divide-y-0">
+            <dl className="ledger mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:max-w-3xl md:grid-cols-3 md:divide-y-0">
               {specs.map(([label, value], i) => (
                 <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-5 md:py-4 md:first:border-l-0 md:first:pl-0">
                   <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>

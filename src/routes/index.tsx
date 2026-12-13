@@ -82,7 +82,7 @@ function Atelier() {
               OPEN THE CUT
             </a>
           </div>
-          <dl className="mt-10 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-4 md:divide-y-0">
+          <dl className="ledger mt-10 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-4 md:divide-y-0">
             {LEDGER.map(([label, value], i) => (
               <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0">
                 <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>

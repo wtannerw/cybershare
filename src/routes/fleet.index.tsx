@@ -27,7 +27,7 @@ function Book() {
               {i === 0 && (
                 <a
                   href={withHeld("/fleet/holdings", held)}
-                  className="pointer-events-auto absolute top-28 right-5 text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase hover:text-fg md:top-28 md:right-12"
+                  className="hairline pointer-events-auto absolute top-28 right-5 text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase md:top-28 md:right-12"
                 >
                   HOLDINGS{totals.count ? ` · ${totals.count}` : ""}
                 </a>
