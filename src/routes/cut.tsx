@@ -13,47 +13,54 @@ const LINES = [
 
 export function Cut() {
   return (
-    <Shell>
-      <main className="mx-auto max-w-6xl px-5 pt-28 pb-20 md:px-8 md:pt-32">
-        <div className="grid items-end gap-8 border-b border-line pb-10 md:grid-cols-[1.4fr_0.7fr]">
-          <div>
+    <Shell tone="hero">
+      <section className="relative min-h-dvh overflow-hidden bg-black">
+        <Photo
+          path="/fleet/cut.jpg"
+          alt="Champagne Cybercab on a wet street at night"
+          className="hero-still absolute inset-0 h-full w-full object-cover object-[32%_42%]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/45" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
+
+        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-32 pb-8 md:px-8 md:pt-36 md:pb-10">
+          <div className="rise max-w-3xl">
             <p className="eyebrow">The cut</p>
-            <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[0.92] md:text-7xl">
-              What one cab can clear.
+            <h1 className="mt-4 font-display text-6xl leading-[0.88] font-medium tracking-tight md:text-8xl">
+              What one cab
+              <span className="block italic text-champagne">can clear.</span>
             </h1>
           </div>
-          <p className="max-w-sm text-muted md:pb-1">
-            A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
-          </p>
-        </div>
 
-        <figure className="relative mt-10">
-          <div className="relative h-[28rem] overflow-hidden md:h-[40rem]">
-            <Photo
-              path="/fleet/cut.jpg"
-              alt="Champagne Cybercab on a wet street at night"
-              className="hero-still absolute inset-0 h-full w-full object-cover object-[28%_center]"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/15 to-bg/10" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-bg/55 via-transparent to-transparent" />
-          </div>
-          <dl className="glass rise relative z-10 -mt-32 divide-y divide-line px-6 md:-mt-40 md:ml-auto md:max-w-md md:px-8">
-            {LINES.map(([k, v]) => (
-              <div key={k} className="flex items-baseline justify-between gap-6 py-4">
-                <dt className="text-sm text-muted">{k}</dt>
-                <dd className="font-display text-2xl tabular-nums">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </figure>
-
-        <div className="mt-16 grid items-end gap-8 border-t border-line pt-10 md:grid-cols-[1fr_auto]">
-          <div>
-            <p className="text-sm tracking-widest text-gold uppercase">Five percent of Aureum 001</p>
-            <p className="mt-3 font-display text-6xl tabular-nums md:text-7xl">
-              $167<span className="text-2xl text-muted"> / mo</span>
+          <div className="rise d3">
+            <p className="max-w-sm text-sm leading-relaxed text-fg/75">
+              A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
             </p>
-            <p className="mt-4 max-w-sm text-sm text-muted">
+            <dl className="mt-8 grid grid-cols-2 md:grid-cols-4">
+              {LINES.map(([label, value], i) => (
+                <div
+                  key={label}
+                  className={`border-t border-white/20 py-5 ${i % 2 === 0 ? "pr-5" : "border-l pl-5"} md:border-l md:px-6 md:first:border-l-0 md:first:pl-0`}
+                >
+                  <dt className="text-[0.65rem] tracking-[0.18em] text-champagne/80 uppercase">{label}</dt>
+                  <dd className={`mt-2 font-display text-3xl tabular-nums md:text-4xl ${i === LINES.length - 1 ? "text-champagne" : ""}`}>
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-bg">
+        <div className="mx-auto grid max-w-6xl items-end gap-10 px-5 py-20 md:grid-cols-[1fr_auto] md:px-8 md:py-28">
+          <div>
+            <p className="eyebrow">Five percent of Aureum 001</p>
+            <p className="mt-4 font-display text-7xl leading-none tabular-nums md:text-8xl">
+              $167<span className="text-3xl text-muted"> / mo</span>
+            </p>
+            <p className="mt-5 max-w-sm text-sm text-muted">
               Not an offer to sell a security. The figure exists so the equation is visible before a real allocation opens.
             </p>
           </div>
@@ -61,7 +68,7 @@ export function Cut() {
             VIEW THE ALLOCATION
           </a>
         </div>
-      </main>
+      </section>
     </Shell>
   );
 }
