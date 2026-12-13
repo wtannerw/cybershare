@@ -22,9 +22,9 @@ function Atelier() {
     <Shell tone="hero">
       <section className="relative min-h-dvh overflow-hidden bg-black">
         <Photo
-          path="/fleet/gold.jpg"
+          path="/fleet/home.jpg"
           alt="Champagne Cybercab at night"
-          className="hero-still absolute inset-0 h-full w-full object-cover object-[center_45%]"
+          className="hero-still absolute inset-0 h-full w-full object-cover object-[68%_center]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/15 to-black/50" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent" />
