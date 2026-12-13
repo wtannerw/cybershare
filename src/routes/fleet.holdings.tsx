@@ -18,7 +18,7 @@ function Holdings() {
   return (
     <Shell tone="hero">
       <section className="relative min-h-[70dvh] overflow-hidden bg-black">
-        <Photo path="/fleet/gold.jpg" alt="" className="hero-still absolute inset-0 h-full w-full object-cover object-[center_40%]" />
+        <Photo path="/fleet/holdings.jpg" alt="" className="hero-still absolute inset-0 h-full w-full object-cover object-[center_55%]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/55" />
         <div className="relative z-10 mx-auto flex min-h-[70dvh] max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
