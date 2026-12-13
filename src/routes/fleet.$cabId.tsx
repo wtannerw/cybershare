@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CABS } from "@/lib/fleet";
@@ -24,17 +25,36 @@ function Purchase() {
     );
   }
 
+  return <PurchaseForm cab={cab} held={held} qty={qty} />;
+}
+
+function PurchaseForm({
+  cab,
+  held,
+  qty,
+}: {
+  cab: (typeof CABS)[number];
+  held: string;
+  qty: number;
+}) {
   const owned = Math.min(cab.shares, decodeHeld(held)[cab.id] ?? 0);
   const available = cab.shares - owned;
-  const safe = Math.min(Math.max(1, qty), Math.max(1, available));
-  const next = addPurchase(held, cab.id, safe, cab.shares);
-  const fewer = Math.max(1, safe - 1);
-  const more = Math.min(available, safe + 1);
+  const cap = Math.max(1, available);
+  const initial = Math.min(Math.max(1, qty), cap);
+  const [draft, setDraft] = useState(String(initial));
+  const typed = Number(draft);
+  const shares = draft.trim() === "" || !Number.isFinite(typed) ? initial : Math.min(Math.max(1, Math.floor(typed)), cap);
+  const next = addPurchase(held, cab.id, shares, cab.shares);
   const specs = [
-    ["This purchase", `${((safe / cab.shares) * 100).toFixed(2)}%`],
-    ["Capital", `$${(safe * cab.price).toLocaleString()}`],
-    ["Est. monthly", `$${Math.round((safe / cab.shares) * cab.pool).toLocaleString()}`],
+    ["This purchase", `${((shares / cab.shares) * 100).toFixed(2)}%`],
+    ["Capital", `$${(shares * cab.price).toLocaleString()}`],
+    ["Est. monthly", `$${Math.round((shares / cab.shares) * cab.pool).toLocaleString()}`],
   ] as const;
+
+  function setShares(value: number) {
+    const nextValue = Math.min(Math.max(1, Math.floor(value)), cap);
+    setDraft(String(nextValue));
+  }
 
   return (
     <Shell tone="hero">
@@ -52,9 +72,33 @@ function Purchase() {
               You hold <span className="text-fg tabular-nums">{owned}</span> of {cab.shares.toLocaleString()}. {available.toLocaleString()} remain.
             </p>
             <div className="mt-8 flex items-center gap-4">
-              <a href={withHeld(`/fleet/${cab.id}`, held, fewer)} className="press inline-flex h-12 w-12 shrink-0 items-center justify-center border border-white/25 text-xl" aria-label="Fewer shares">−</a>
-              <p className="min-w-16 flex-1 text-center font-display text-4xl tabular-nums">{safe}</p>
-              <a href={withHeld(`/fleet/${cab.id}`, held, more)} className="press inline-flex h-12 w-12 shrink-0 items-center justify-center border border-white/25 text-xl" aria-label="More shares">+</a>
+              <button
+                type="button"
+                className="press inline-flex h-12 w-12 shrink-0 items-center justify-center border border-white/25 text-xl disabled:opacity-30"
+                aria-label="Fewer shares"
+                disabled={available < 1 || shares <= 1}
+                onClick={() => setShares(shares - 1)}
+              >
+                −
+              </button>
+              <input
+                inputMode="numeric"
+                aria-label="Number of shares"
+                value={draft}
+                disabled={available < 1}
+                onChange={(event) => setDraft(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
+                onBlur={() => setDraft(String(shares))}
+                className="min-w-16 flex-1 bg-transparent text-center font-display text-4xl tabular-nums text-fg outline-none"
+              />
+              <button
+                type="button"
+                className="press inline-flex h-12 w-12 shrink-0 items-center justify-center border border-white/25 text-xl disabled:opacity-30"
+                aria-label="More shares"
+                disabled={available < 1 || shares >= available}
+                onClick={() => setShares(shares + 1)}
+              >
+                +
+              </button>
               <span className="text-[0.62rem] tracking-[0.16em] text-muted uppercase">shares</span>
             </div>
             <dl className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:max-w-3xl md:grid-cols-3 md:divide-y-0">
