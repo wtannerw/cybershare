@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { YearChart } from "@/components/year-chart";
 import { Shell } from "@/components/shell";
 import { Photo } from "@/lib/photo";
 
@@ -86,6 +87,16 @@ function Atelier() {
               </div>
             ))}
           </dl>
+          <div className="mt-16 border-t border-white/15 pt-12">
+            <p className="text-[0.65rem] tracking-[0.24em] text-champagne uppercase">100 shares</p>
+            <h3 className="mt-3 font-display text-4xl md:text-5xl">What a holder could clear.</h3>
+            <p className="mt-3 max-w-md text-sm text-muted">
+              One hundred shares is 10% of the cab. That is $335 a month from the $3,350 left for holders. Move across the year to see it add up. Illustrative, not a forecast.
+            </p>
+            <div className="mt-8">
+              <YearChart monthly={335} />
+            </div>
+          </div>
         </div>
       </section>
 
