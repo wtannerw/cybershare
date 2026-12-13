@@ -3,6 +3,7 @@ import { YearChart } from "@/components/year-chart";
 import { Shell } from "@/components/shell";
 import { CABS } from "@/lib/fleet";
 import { decodeHeld, holdingTotals, readHeldSearch, withHeld } from "@/lib/held";
+import { Parallax } from "@/components/parallax";
 import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/fleet/holdings")({
@@ -19,7 +20,9 @@ function Holdings() {
   return (
     <Shell tone="hero">
       <section className="relative min-h-dvh overflow-hidden bg-black">
-        <Photo path="/fleet/holdings.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_50%]" />
+        <Parallax>
+          <Photo path="/fleet/holdings.jpg" alt="" className="h-full w-full object-cover object-[center_50%]" />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/5 to-black/25" />
         <div className="relative z-10 flex min-h-dvh flex-col justify-end px-5 pt-36 pb-10 md:px-12 md:pb-14">
           <a
@@ -69,7 +72,9 @@ function Holdings() {
         const monthly = Math.round((count / cab.shares) * cab.pool);
         return (
           <section key={cab.id} className="relative min-h-dvh overflow-hidden bg-black">
-            <Photo path={cab.image} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_46%]" />
+            <Parallax>
+              <Photo path={cab.image} alt="" className="h-full w-full object-cover object-[center_46%]" />
+            </Parallax>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/5 to-black/25" />
             <a href={withHeld(`/fleet/${cab.id}`, held)} className="absolute inset-0 z-10" aria-label={cab.name} />
             <div className="pointer-events-none relative z-20 flex min-h-dvh flex-col justify-end px-5 pt-36 pb-10 md:px-12 md:pb-14">

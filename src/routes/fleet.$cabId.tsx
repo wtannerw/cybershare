@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CABS } from "@/lib/fleet";
 import { addPurchase, decodeHeld, readHeldSearch, withHeld } from "@/lib/held";
+import { Parallax } from "@/components/parallax";
 import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/fleet/$cabId")({
@@ -59,7 +60,9 @@ function PurchaseForm({
   return (
     <Shell tone="hero">
       <section className="relative min-h-dvh overflow-hidden bg-black">
-        <Photo path={cab.image} alt={cab.name} className="hero-still absolute inset-0 h-full w-full object-cover object-[center_42%]" />
+        <Parallax>
+          <Photo path={cab.image} alt={cab.name} className="h-full w-full object-cover object-[center_42%]" />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/45" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36 md:pb-10">

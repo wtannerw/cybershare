@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/shell";
+import { Parallax } from "@/components/parallax";
 import { Photo } from "@/lib/photo";
 import appCss from "../styles.css?url";
 
@@ -30,7 +31,9 @@ export const Route = createRootRoute({
   notFoundComponent: () => (
     <Shell tone="hero">
       <section className="relative flex min-h-dvh items-end overflow-hidden bg-black">
-        <Photo path="/fleet/gold.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_40%]" />
+        <Parallax>
+          <Photo path="/fleet/gold.jpg" alt="" className="h-full w-full object-cover object-[center_40%]" />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/55" />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 md:px-8">
           <p className="eyebrow">Missing page</p>

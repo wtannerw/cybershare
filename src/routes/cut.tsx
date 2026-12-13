@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
+import { Parallax } from "@/components/parallax";
 import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/cut")({ component: Cut });
@@ -15,11 +16,13 @@ export function Cut() {
   return (
     <Shell tone="hero">
       <section className="relative min-h-dvh overflow-hidden bg-black">
-        <Photo
-          path="/fleet/cut.jpg"
-          alt="Champagne Cybercab on a wet street at night"
-          className="hero-still absolute inset-0 h-full w-full object-cover object-[32%_42%]"
-        />
+        <Parallax>
+          <Photo
+            path="/fleet/cut.jpg"
+            alt="Champagne Cybercab on a wet street at night"
+            className="h-full w-full object-cover object-[32%_42%]"
+          />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/45" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
 

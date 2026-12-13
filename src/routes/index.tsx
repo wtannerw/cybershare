@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Parallax } from "@/components/parallax";
 import { YearChart } from "@/components/year-chart";
 import { Shell } from "@/components/shell";
 import { Photo } from "@/lib/photo";
@@ -22,11 +23,13 @@ function Atelier() {
   return (
     <Shell tone="hero">
       <section className="relative min-h-dvh overflow-hidden bg-black">
-        <Photo
-          path="/fleet/home.jpg"
-          alt="Champagne Cybercab at night"
-          className="hero-still absolute inset-0 h-full w-full object-cover object-[68%_center]"
-        />
+        <Parallax>
+          <Photo
+            path="/fleet/home.jpg"
+            alt="Champagne Cybercab at night"
+            className="h-full w-full object-cover object-[68%_center]"
+          />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/15 to-black/50" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36">
@@ -101,11 +104,13 @@ function Atelier() {
       </section>
 
       <section className="relative min-h-[80dvh] overflow-hidden border-t border-white/15 bg-black">
-        <Photo
-          path="/fleet/cabin.jpg"
-          alt="Cybercab cabin"
-          className="hero-still absolute inset-0 h-full w-full object-cover object-center"
-        />
+        <Parallax>
+          <Photo
+            path="/fleet/cabin.jpg"
+            alt="Cybercab cabin"
+            className="h-full w-full object-cover object-center"
+          />
+        </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
         <div className="relative z-10 mx-auto flex min-h-[80dvh] max-w-6xl flex-col justify-end px-5 py-16 md:px-8 md:py-24">
           <p className="eyebrow">The list</p>
