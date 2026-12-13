@@ -113,7 +113,7 @@ function PurchaseForm({
               ))}
             </dl>
             {available < 1 ? (
-              <p className="press mt-6 flex h-12 w-full items-center justify-center bg-gold/40 text-sm font-medium text-bg md:w-auto md:px-7">CONFIRM ALLOCATION</p>
+              <p className="mt-6 flex h-12 w-full items-center justify-center bg-gold/40 text-sm font-medium tracking-[0.16em] text-bg uppercase md:w-auto md:px-7">CONFIRM ALLOCATION</p>
             ) : (
               <a href={withHeld("/fleet/holdings", next)} className="press mt-6 flex h-12 w-full items-center justify-center bg-gold text-sm font-medium text-bg md:inline-flex md:w-auto md:px-7">
                 CONFIRM ALLOCATION

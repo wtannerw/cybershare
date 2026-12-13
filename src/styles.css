@@ -91,12 +91,67 @@
 }
 
 .press {
+  position: relative;
+  overflow: hidden;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  transition: scale 150ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms ease;
+}
+.press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.34) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 560ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+.press:hover:not(:disabled)::after {
+  transform: translateX(130%);
+}
+.press:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 .press:active:not(:disabled) {
-  scale: 0.96;
+  transform: translateY(0) scale(0.98);
+}
+.press:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+a.press.bg-gold:hover,
+button.press.bg-gold:hover {
+  background-color: var(--color-champagne);
+  box-shadow: 0 12px 28px rgb(196 163 90 / 0.22);
+}
+.press.border:hover:not(:disabled) {
+  border-color: rgb(232 213 163 / 0.75);
+  color: var(--color-champagne);
+}
+
+header nav a {
+  position: relative;
+}
+header nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+header nav a:hover::after,
+header nav a.text-fg::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
