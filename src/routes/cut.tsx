@@ -6,10 +6,10 @@ import { Photo } from "@/lib/photo";
 export const Route = createFileRoute("/cut")({ component: Cut });
 
 const LINES = [
-  ["Gross ride revenue", "$6,500"],
-  ["Network fee, assumed 30%", "− $1,950"],
-  ["Insurance, energy, care", "− $1,200"],
-  ["Distributable to holders", "$3,350"],
+  ["Gross ride revenue", "$6,500/mo"],
+  ["Network fee, assumed 30%", "− $1,950/mo"],
+  ["Insurance, energy, care", "− $1,200/mo"],
+  ["Distributable to holders", "$3,350/mo"],
 ] as const;
 
 export function Cut() {
