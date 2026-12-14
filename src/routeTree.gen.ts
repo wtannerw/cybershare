@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CutRouteImport } from './routes/cut'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as ListRouteImport } from './routes/list'
+import { Route as ShareRouteImport } from './routes/share'
 import { Route as FleetIndexRouteImport } from './routes/fleet.index'
 import { Route as FleetCabIdRouteImport } from './routes/fleet.$cabId'
 import { Route as FleetHoldingsRouteImport } from './routes/fleet.holdings'
@@ -37,6 +38,11 @@ const ListRoute = ListRouteImport.update({
   path: '/list',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShareRoute = ShareRouteImport.update({
+  id: '/share',
+  path: '/share',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FleetIndexRoute = FleetIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/cut': typeof CutRoute
   '/fleet': typeof FleetRouteWithChildren
   '/list': typeof ListRoute
+  '/share': typeof ShareRoute
   '/fleet/$cabId': typeof FleetCabIdRoute
   '/fleet/holdings': typeof FleetHoldingsRoute
   '/fleet/': typeof FleetIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cut': typeof CutRoute
   '/list': typeof ListRoute
+  '/share': typeof ShareRoute
   '/fleet/$cabId': typeof FleetCabIdRoute
   '/fleet/holdings': typeof FleetHoldingsRoute
   '/fleet': typeof FleetIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/cut': typeof CutRoute
   '/fleet': typeof FleetRouteWithChildren
   '/list': typeof ListRoute
+  '/share': typeof ShareRoute
   '/fleet/$cabId': typeof FleetCabIdRoute
   '/fleet/holdings': typeof FleetHoldingsRoute
   '/fleet/': typeof FleetIndexRoute
@@ -87,17 +96,26 @@ export interface FileRouteTypes {
     | '/cut'
     | '/fleet'
     | '/list'
+    | '/share'
     | '/fleet/$cabId'
     | '/fleet/holdings'
     | '/fleet/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cut' | '/list' | '/fleet/$cabId' | '/fleet/holdings' | '/fleet'
+  to:
+    | '/'
+    | '/cut'
+    | '/list'
+    | '/share'
+    | '/fleet/$cabId'
+    | '/fleet/holdings'
+    | '/fleet'
   id:
     | '__root__'
     | '/'
     | '/cut'
     | '/fleet'
     | '/list'
+    | '/share'
     | '/fleet/$cabId'
     | '/fleet/holdings'
     | '/fleet/'
@@ -108,6 +126,7 @@ export interface RootRouteChildren {
   CutRoute: typeof CutRoute
   FleetRoute: typeof FleetRouteWithChildren
   ListRoute: typeof ListRoute
+  ShareRoute: typeof ShareRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,6 +157,13 @@ declare module '@tanstack/react-router' {
       path: '/list'
       fullPath: '/list'
       preLoaderRoute: typeof ListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share': {
+      id: '/share'
+      path: '/share'
+      fullPath: '/share'
+      preLoaderRoute: typeof ShareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet/': {
@@ -183,6 +209,7 @@ const rootRouteChildren: RootRouteChildren = {
   CutRoute: CutRoute,
   FleetRoute: FleetRouteWithChildren,
   ListRoute: ListRoute,
+  ShareRoute: ShareRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

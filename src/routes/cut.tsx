@@ -38,6 +38,9 @@ export function Cut() {
             <p className="max-w-sm text-sm leading-relaxed text-fg/90">
               A demonstration, not a forecast. Network fee and care come out first. Holders split what remains.
             </p>
+            <a href="/share" className="hairline mt-4 inline-block text-[0.68rem] tracking-[0.22em] text-fg/80 uppercase">
+              What a share is
+            </a>
             <dl className="ledger mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-8 md:grid md:grid-cols-4 md:divide-y-0">
               {LINES.map(([label, value], i) => (
                 <div
