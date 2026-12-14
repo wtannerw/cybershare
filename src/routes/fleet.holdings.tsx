@@ -45,6 +45,12 @@ function Holdings() {
               {totals.count} shares
               <span className="mx-2 text-white/30">/</span>
               ${Math.round(totals.monthly).toLocaleString()} monthly
+              {totals.projected > 0 && (
+                <>
+                  <span className="mx-2 text-white/30">/</span>
+                  ${Math.round(totals.projected).toLocaleString()} projected
+                </>
+              )}
               <span className="mx-2 text-white/30">/</span>
               ${totals.invested.toLocaleString()} placed
             </p>
@@ -72,7 +78,7 @@ function Holdings() {
                 <span className="mx-2 text-white/30">/</span>
                 {((count / cab.shares) * 100).toFixed(1)}%
                 <span className="mx-2 text-white/30">/</span>
-                ${monthly.toLocaleString()} monthly
+                ${monthly.toLocaleString()} {cab.status === "Funding" ? "projected" : "monthly"}
               </p>
             </div>
           </section>
@@ -86,9 +92,10 @@ function Holdings() {
             <h2 className="mt-3 font-display text-4xl md:text-6xl">If the pool holds.</h2>
             <p className="mt-3 max-w-md text-sm text-muted">
               Move across the year. Each point adds that month’s payout to everything before it. Illustrative, not a forecast.
+              {totals.projected > 0 && " A cab still funding is counted as projected. Its pool starts when it enters service."}
             </p>
             <div className="mt-10">
-              <YearChart monthly={totals.monthly} />
+              <YearChart monthly={totals.monthly + totals.projected} />
             </div>
           </div>
         </section>

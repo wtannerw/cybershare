@@ -47,6 +47,7 @@ export function readHeldSearch(search: Record<string, unknown>) {
 export function holdingTotals(held: Held) {
   let count = 0;
   let monthly = 0;
+  let projected = 0;
   let invested = 0;
   let vehicles = 0;
   for (const cab of CABS) {
@@ -54,8 +55,10 @@ export function holdingTotals(held: Held) {
     if (!owned) continue;
     vehicles += 1;
     count += owned;
-    monthly += (owned / cab.shares) * cab.pool;
+    const share = (owned / cab.shares) * cab.pool;
+    if (cab.status === "Funding") projected += share;
+    else monthly += share;
     invested += owned * cab.price;
   }
-  return { count, monthly, invested, vehicles };
+  return { count, monthly, projected, invested, vehicles };
 }

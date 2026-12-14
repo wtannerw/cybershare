@@ -46,10 +46,11 @@ function PurchaseForm({
   const typed = Number(draft);
   const shares = draft.trim() === "" || !Number.isFinite(typed) ? initial : Math.min(Math.max(1, Math.floor(typed)), cap);
   const next = addPurchase(held, cab.id, shares, cab.shares);
+  const funding = cab.status === "Funding";
   const specs = [
     ["This purchase", `${((shares / cab.shares) * 100).toFixed(2)}%`],
     ["Capital", `$${(shares * cab.price).toLocaleString()}`],
-    ["Est. monthly", `$${Math.round((shares / cab.shares) * cab.pool).toLocaleString()}`],
+    [funding ? "Projected monthly" : "Est. monthly", `$${Math.round((shares / cab.shares) * cab.pool).toLocaleString()}`],
   ] as const;
 
   function setShares(value: number) {
@@ -84,6 +85,9 @@ function PurchaseForm({
                 </div>
               ))}
             </dl>
+            {funding && (
+              <p className="mt-3 max-w-md text-sm text-muted">Projected. The pool starts when this cab enters service.</p>
+            )}
             <p className="mt-4 text-sm text-muted">
               You hold <span className="text-fg tabular-nums">{owned}</span> of {cab.shares.toLocaleString()}. {available.toLocaleString()} remain.
             </p>
@@ -128,8 +132,8 @@ function PurchaseForm({
             {available < 1 ? (
               <p className="mt-6 flex h-12 w-full items-center justify-center bg-gold/40 text-sm font-medium tracking-[0.16em] text-bg uppercase md:w-auto md:px-7">CONFIRM ALLOCATION</p>
             ) : (
-              <a href={withHeld("/fleet/holdings", next)} className="press mt-6 flex h-12 w-full items-center justify-center bg-gold text-sm font-medium text-bg md:inline-flex md:w-auto md:px-7">
-                CONFIRM ALLOCATION
+              <a href={withHeld("/fleet/holdings", next)} className="press mt-6 flex h-12 w-full items-center justify-center bg-gold px-7 text-sm font-medium text-bg md:inline-flex md:w-auto">
+                {funding ? "The pool starts when the cab does" : "Confirm allocation"}
               </a>
             )}
           </div>

@@ -38,7 +38,7 @@ function Book() {
                 <p className="mt-4 text-sm tracking-wide text-fg/80">
                   ${cab.price}/share
                   <span className="mx-2 text-white/30">/</span>
-                  ${cab.pool.toLocaleString()}/mo
+                  ${cab.pool.toLocaleString()}/mo{cab.status === "Funding" ? " projected" : ""}
                   <span className="mx-2 text-white/30">/</span>
                   {cab.status}
                 </p>
