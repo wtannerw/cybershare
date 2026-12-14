@@ -52,21 +52,6 @@ function Holdings() {
         </div>
       </section>
 
-      {lines.length > 0 && (
-        <section className="border-t border-white/10 bg-bg px-5 py-16 md:px-12 md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-[0.65rem] tracking-[0.24em] text-champagne uppercase">Twelve months</p>
-            <h2 className="mt-3 font-display text-4xl md:text-6xl">If the pool holds.</h2>
-            <p className="mt-3 max-w-md text-sm text-muted">
-              Move across the year. Each point adds that month’s payout to everything before it. Illustrative, not a forecast.
-            </p>
-            <div className="mt-10">
-              <YearChart monthly={totals.monthly} />
-            </div>
-          </div>
-        </section>
-      )}
-
       {lines.map((cab, i) => {
         const count = Math.min(cab.shares, owned[cab.id] ?? 0);
         const monthly = Math.round((count / cab.shares) * cab.pool);
@@ -93,6 +78,21 @@ function Holdings() {
           </section>
         );
       })}
+
+      {lines.length > 0 && (
+        <section className="border-t border-white/10 bg-bg px-5 py-16 md:px-12 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-[0.65rem] tracking-[0.24em] text-champagne uppercase">Twelve months</p>
+            <h2 className="mt-3 font-display text-4xl md:text-6xl">If the pool holds.</h2>
+            <p className="mt-3 max-w-md text-sm text-muted">
+              Move across the year. Each point adds that month’s payout to everything before it. Illustrative, not a forecast.
+            </p>
+            <div className="mt-10">
+              <YearChart monthly={totals.monthly} />
+            </div>
+          </div>
+        </section>
+      )}
     </Shell>
   );
 }
