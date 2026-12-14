@@ -25,7 +25,7 @@ function Atelier() {
       <section className="shot relative min-h-dvh overflow-hidden bg-black">
         <Parallax>
           <Photo
-            path="/fleet/aureum-003.jpg"
+            path="/fleet/landing.jpg"
             alt="Champagne Cybercab at night"
             className="h-full w-full object-cover object-center"
           />
