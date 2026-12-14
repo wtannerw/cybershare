@@ -34,7 +34,7 @@ function bind() {
   window.addEventListener("resize", onScroll);
 }
 
-export function Parallax({ children, fit = false }: { children: ReactNode; fit?: boolean }) {
+export function Parallax({ children, fit = false, plain = false }: { children: ReactNode; fit?: boolean; plain?: boolean }) {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,9 +60,13 @@ export function Parallax({ children, fit = false }: { children: ReactNode; fit?:
       >
         {children}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_46%,rgb(0_0_0/0.55)_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(102deg,rgb(8_16_22/0.38)_0%,transparent_36%,transparent_64%,rgb(232_213_163/0.16)_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_bottom,rgb(196_163_90/0.16),transparent_68%)]" />
+      {!plain && (
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_46%,rgb(0_0_0/0.55)_100%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(102deg,rgb(8_16_22/0.38)_0%,transparent_36%,transparent_64%,rgb(232_213_163/0.16)_100%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_bottom,rgb(196_163_90/0.16),transparent_68%)]" />
+        </>
+      )}
     </div>
   );
 }
