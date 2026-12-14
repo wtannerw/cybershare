@@ -4,10 +4,10 @@ import { Shell } from "@/components/shell";
 export const Route = createFileRoute("/share")({ component: Share });
 
 const LINES = [
-  ["You own", "A percentage of what that one cab clears each month, after the network fee and the cost of care."],
-  ["You do not own", "The car."],
-  ["You do not own", "The company."],
-  ["You cannot", "Sell the share here."],
+  ["You own", "A stated fraction of one cab’s monthly remainder, after the network fee and the cost of care."],
+  ["You do not own", "Title to the vehicle."],
+  ["You do not own", "Any interest in the company."],
+  ["You cannot", "Sell or transfer the share here."],
 ] as const;
 
 function Share() {
@@ -20,7 +20,7 @@ function Share() {
           <span className="block italic text-champagne">of the remainder.</span>
         </h1>
         <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
-          One cab. One thousand shares. Your claim is your fraction of what is left. Nothing beside it.
+          Each cab is issued as one thousand shares. A holding conveys nothing beyond the holder’s fraction of that cab’s monthly remainder.
         </p>
         <dl className="mt-8 divide-y divide-white/15 border-t border-white/15">
           {LINES.map(([term, means]) => (
