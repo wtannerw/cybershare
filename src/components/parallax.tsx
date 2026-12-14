@@ -34,7 +34,7 @@ function bind() {
   window.addEventListener("resize", onScroll);
 }
 
-export function Parallax({ children }: { children: ReactNode }) {
+export function Parallax({ children, fit = false }: { children: ReactNode; fit?: boolean }) {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,7 +50,14 @@ export function Parallax({ children }: { children: ReactNode }) {
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div ref={layer} className="absolute inset-x-0 -top-[14%] h-[128%] will-change-transform">
+      <div
+        ref={layer}
+        className={
+          fit
+            ? "absolute inset-x-0 top-0 flex h-full items-center will-change-transform"
+            : "absolute inset-x-0 -top-[14%] h-[128%] will-change-transform"
+        }
+      >
         {children}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_46%,rgb(0_0_0/0.55)_100%)]" />

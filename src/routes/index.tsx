@@ -23,11 +23,11 @@ function Atelier() {
   return (
     <Shell tone="hero">
       <section className="shot relative min-h-dvh overflow-hidden bg-black">
-        <Parallax>
+        <Parallax fit>
           <Photo
             path="/fleet/landing.jpg"
             alt="Champagne Cybercab at night"
-            className="h-full w-full object-cover object-center"
+            className="mx-auto h-auto max-h-full w-full object-contain object-center"
           />
         </Parallax>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/5 to-black/25" />
