@@ -53,6 +53,9 @@ export function Parallax({ children }: { children: ReactNode }) {
       <div ref={layer} className="absolute inset-x-0 -top-[14%] h-[128%] will-change-transform">
         {children}
       </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_46%,rgb(0_0_0/0.55)_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(102deg,rgb(8_16_22/0.38)_0%,transparent_36%,transparent_64%,rgb(232_213_163/0.16)_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_bottom,rgb(196_163_90/0.16),transparent_68%)]" />
     </div>
   );
 }

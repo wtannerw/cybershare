@@ -154,17 +154,21 @@ header nav a.text-fg::after {
   transform: scaleX(1);
 }
 
-.relative:has(> a.absolute) img {
+.relative:has(> a.absolute) img,
+.shot img {
   transition: transform 1.1s cubic-bezier(0.2, 0, 0, 1), filter 1.1s ease;
 }
-.relative:has(> a.absolute):hover img {
+.relative:has(> a.absolute):hover img,
+.shot:hover img {
   transform: scale(1.05);
   filter: brightness(1.08) saturate(1.05);
 }
-.relative:has(> a.absolute) h2 {
+.relative:has(> a.absolute) h2,
+.shot h1 {
   transition: color 280ms ease;
 }
-.relative:has(> a.absolute):hover h2 {
+.relative:has(> a.absolute):hover h2,
+.shot:hover h1 {
   color: var(--color-champagne);
 }
 

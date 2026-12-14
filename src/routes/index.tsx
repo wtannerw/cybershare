@@ -22,16 +22,15 @@ const LEDGER = [
 function Atelier() {
   return (
     <Shell tone="hero">
-      <section className="relative min-h-dvh overflow-hidden bg-black">
+      <section className="shot relative min-h-dvh overflow-hidden bg-black">
         <Parallax>
           <Photo
             path="/fleet/home.jpg"
             alt="Champagne Cybercab at night"
-            className="h-full w-full object-cover object-[68%_center]"
+            className="h-full w-full object-cover object-center"
           />
         </Parallax>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/15 to-black/50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/5 to-black/25" />
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36">
           <div className="rise max-w-3xl">
             <p className="eyebrow">Private fleet equity</p>
