@@ -71,6 +71,19 @@ function PurchaseForm({
             <p className="eyebrow">{cab.status} · {cab.city}</p>
             <h1 className="mt-3 font-display text-5xl leading-[0.9] md:text-8xl">{cab.name}</h1>
             <p className="mt-3 max-w-md text-sm text-fg/75">{cab.note}</p>
+            <dl className="ledger mt-6 max-w-5xl divide-y divide-white/20 border-t border-white/20 md:grid md:grid-cols-4 md:divide-y-0">
+              {[
+                ["Gross ride revenue", `$${cab.gross.toLocaleString()}/mo`],
+                ["Network fee, 30%", `− $${Math.round(cab.gross * 0.3).toLocaleString()}/mo`],
+                ["Insurance, energy, care", `− $${cab.care.toLocaleString()}/mo`],
+                ["Distributable to holders", `$${cab.pool.toLocaleString()}/mo`],
+              ].map(([label, value], i, lines) => (
+                <div key={label} className="flex items-baseline justify-between gap-4 py-3 md:block md:border-l md:border-white/20 md:px-4 md:py-3 md:first:border-l-0 md:first:pl-0">
+                  <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
+                  <dd className={`font-display text-2xl whitespace-nowrap tabular-nums md:mt-2 md:text-[1.7rem] ${i === lines.length - 1 ? "text-champagne" : ""}`}>{value}</dd>
+                </div>
+              ))}
+            </dl>
             <p className="mt-4 text-sm text-muted">
               You hold <span className="text-fg tabular-nums">{owned}</span> of {cab.shares.toLocaleString()}. {available.toLocaleString()} remain.
             </p>
