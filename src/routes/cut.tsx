@@ -15,16 +15,15 @@ const LINES = [
 export function Cut() {
   return (
     <Shell tone="hero">
-      <section className="relative min-h-dvh overflow-hidden bg-black">
+      <section className="shot relative min-h-dvh overflow-hidden bg-black">
         <Parallax>
           <Photo
             path="/fleet/cut.jpg"
             alt="Champagne Cybercab on a wet street at night"
-            className="h-full w-full object-cover object-[32%_42%]"
+            className="h-full w-full object-cover object-center"
           />
         </Parallax>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/45" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/5 to-black/25" />
 
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-8 md:px-8 md:pt-36 md:pb-10">
           <div className="rise max-w-3xl">

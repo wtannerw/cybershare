@@ -45,7 +45,7 @@ export const CABS: Cab[] = [
     price: 42,
     pool: 3100,
     shares: 1000,
-    image: "/fleet/aureum-003.jpg",
+    image: "/fleet/home.jpg",
     note: "Uptown loop. Allocation opens before service.",
   },
 ];
