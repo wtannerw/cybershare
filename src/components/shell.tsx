@@ -3,6 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 const LINKS = [
   { href: "/", label: "ATELIER", on: (path: string) => path === "/" },
+  { href: "/share", label: "THE SHARE", on: (path: string) => path.startsWith("/share") },
   { href: "/cut", label: "THE CUT", on: (path: string) => path.startsWith("/cut") },
   { href: "/fleet", label: "ALLOCATION", on: (path: string) => path.startsWith("/fleet") },
 ];
