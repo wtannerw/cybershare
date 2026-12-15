@@ -23,9 +23,36 @@ function Book() {
         >
           HOLDINGS{totals.count ? ` · ${totals.count}` : ""}
         </a>
-        <ul className="md:grid md:h-dvh md:grid-cols-3">
+        <ul
+          className="book md:grid md:h-dvh md:grid-cols-3"
+          onPointerMove={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const items = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-cab]")];
+            let nearest = 0;
+            let best = Number.POSITIVE_INFINITY;
+            items.forEach((item, index) => {
+              const rect = item.getBoundingClientRect();
+              const dist = Math.abs(event.clientX - (rect.left + rect.width / 2));
+              if (dist < best) {
+                best = dist;
+                nearest = index;
+              }
+            });
+            items.forEach((item, index) => {
+              const on = index === nearest;
+              item.style.setProperty("--cab-scale", on ? "1.045" : "1");
+              item.style.setProperty("--cab-dim", on ? "0" : "0.72");
+            });
+          }}
+          onPointerLeave={(event) => {
+            event.currentTarget.querySelectorAll<HTMLElement>("[data-cab]").forEach((item) => {
+              item.style.setProperty("--cab-scale", "1");
+              item.style.setProperty("--cab-dim", "0");
+            });
+          }}
+        >
           {CABS.map((cab, i) => (
-            <li key={cab.id} className="relative h-[78vh] overflow-hidden border-white/15 bg-black md:h-dvh md:border-l md:first:border-l-0">
+            <li key={cab.id} data-cab className="relative h-[78vh] overflow-hidden border-white/15 bg-black md:h-dvh md:border-l md:first:border-l-0">
               <Parallax>
                 <Photo path={cab.image} alt="" className="h-full w-full object-cover object-[center_46%]" />
               </Parallax>

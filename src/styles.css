@@ -217,9 +217,36 @@ article:hover h2 {
   color: var(--color-fg);
 }
 
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #000;
+  pointer-events: none;
+  animation: curtain-in 220ms ease forwards;
+}
+.curtain.is-shut {
+  animation: none;
+  opacity: 1;
+}
+@keyframes curtain-in {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+ul.book > li.relative img,
+ul.book > li.relative:hover img {
+  transform: scale(var(--cab-scale, 1));
+  filter: brightness(calc(1 - var(--cab-dim, 0) * 0.55));
+  transition: transform 700ms cubic-bezier(0.2, 0, 0, 1), filter 700ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .curtain {
+    opacity: 0;
   }
 }

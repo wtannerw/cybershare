@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { Figure } from "@/components/figure";
 import { Parallax } from "@/components/parallax";
 import { YearChart } from "@/components/year-chart";
@@ -21,36 +22,105 @@ const LEDGER = [
 ] as const;
 
 function Atelier() {
+  const shot = useRef<HTMLElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const el = shot.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const tick = () => {
+      frame = 0;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      setProgress(total > 0 ? scrolled / total : 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    tick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const fade = Math.max(0, 1 - progress * 1.35);
+  const ledger = Math.min(1, Math.max(0, (progress - 0.18) / 0.62));
+
   return (
     <Shell tone="hero">
-      <section className="shot relative min-h-dvh overflow-hidden bg-black">
-        <Parallax plain>
-          <Photo
-            path="/fleet/landing-3.jpg"
-            alt="Champagne Cybercab at night"
-            className="h-full w-full object-cover object-center"
-          />
-        </Parallax>
-        <div aria-hidden className="paint-sheen pointer-events-none absolute inset-y-0 right-0 left-[34%] z-[5]" />
-        <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36">
-          <div className="rise max-w-3xl">
-            <p className="eyebrow">Private fleet equity</p>
-          <h1 className="mt-4 font-display text-5xl leading-[0.88] font-medium tracking-tight md:text-8xl">
-              A share of the cab.
-              <span className="block italic text-champagne">Every fare.</span>
-            </h1>
+      <section ref={shot} className="shot relative h-[185vh] bg-black">
+        <div className="sticky top-0 h-dvh overflow-hidden">
+          <Parallax plain>
+            <Photo
+              path="/fleet/landing-3.jpg"
+              alt="Champagne Cybercab at night"
+              className="h-full w-full object-cover object-center"
+            />
+          </Parallax>
+          <div aria-hidden className="paint-sheen pointer-events-none absolute inset-y-0 right-0 left-[34%] z-[5]" />
+          <div
+            className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36"
+            style={{ opacity: fade, transform: `translate3d(0, ${progress * -72}px, 0)` }}
+          >
+            <div className="rise max-w-3xl">
+              <p className="eyebrow">Private fleet equity</p>
+              <h1 className="mt-4 font-display text-5xl leading-[0.88] font-medium tracking-tight md:text-8xl">
+                A share of the cab.
+                <span className="block italic text-champagne">Every fare.</span>
+              </h1>
+            </div>
+            <div className="rise d3" style={{ opacity: Math.max(0, 1 - progress * 2.4), pointerEvents: progress > 0.25 ? "none" : undefined }}>
+              <p className="max-w-md text-sm leading-relaxed text-fg/80">
+                CyberShare allocates individual Cybercabs to retail holders. You own a percentage. You receive that percentage of what the vehicle clears.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="/fleet" className="press flex h-12 w-full items-center justify-center bg-gold px-7 text-sm font-medium tracking-wide text-bg sm:inline-flex sm:w-auto">
+                  VIEW THE ALLOCATION
+                </a>
+                <a href="/cut" className="press flex h-12 w-full items-center justify-center border border-white/25 px-7 text-sm tracking-wide text-fg sm:inline-flex sm:w-auto">
+                  THE CUT
+                </a>
+              </div>
+            </div>
           </div>
-          <div className="rise d3">
-            <p className="max-w-md text-sm leading-relaxed text-fg/80">
-              CyberShare allocates individual Cybercabs to retail holders. You own a percentage. You receive that percentage of what the vehicle clears.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="/fleet" className="press flex h-12 w-full items-center justify-center bg-gold px-7 text-sm font-medium tracking-wide text-bg sm:inline-flex sm:w-auto">
-                VIEW THE ALLOCATION
-              </a>
-              <a href="/cut" className="press flex h-12 w-full items-center justify-center border border-white/25 px-7 text-sm tracking-wide text-fg sm:inline-flex sm:w-auto">
-                THE CUT
-              </a>
+          <div
+            className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black via-black/80 to-transparent px-5 pt-24 pb-10 md:px-8 md:pb-14"
+            style={{
+              opacity: ledger,
+              transform: `translate3d(0, ${(1 - ledger) * 18}vh, 0)`,
+              pointerEvents: ledger > 0.65 ? "auto" : "none",
+            }}
+          >
+            <div className="mx-auto max-w-6xl">
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="eyebrow">Illustrative ledger</p>
+                  <h2 className="mt-3 font-display text-4xl leading-[0.92] md:text-6xl">
+                    What one cab
+                    <span className="block italic text-champagne">can clear.</span>
+                  </h2>
+                </div>
+                <a href="/cut" className="press inline-flex h-12 items-center border border-white/25 px-7 text-sm tracking-wide text-fg">
+                  OPEN THE CUT
+                </a>
+              </div>
+              <dl className="ledger mt-8 divide-y divide-white/20 border-t border-white/20 md:grid md:grid-cols-4 md:divide-y-0">
+                {LEDGER.map(([label, value], i) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0">
+                    <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
+                    <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>
+                      <Figure value={value} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>
@@ -70,29 +140,7 @@ function Atelier() {
 
       <section className="border-t border-white/15 bg-black">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">Illustrative ledger</p>
-              <h2 className="mt-4 font-display text-5xl leading-[0.92] md:text-7xl">
-                What one cab
-                <span className="block italic text-champagne">can clear.</span>
-              </h2>
-            </div>
-            <a href="/cut" className="press inline-flex h-12 items-center border border-white/25 px-7 text-sm tracking-wide text-fg">
-              OPEN THE CUT
-            </a>
-          </div>
-          <dl className="ledger mt-10 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-4 md:divide-y-0">
-            {LEDGER.map(([label, value], i) => (
-              <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0">
-                <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
-                <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>
-                  <Figure value={value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-16 border-t border-white/15 pt-12">
+          <div className="border-t border-white/15 pt-12">
             <p className="text-[0.65rem] tracking-[0.24em] text-champagne uppercase">100 shares</p>
             <h3 className="mt-3 font-display text-4xl md:text-5xl">What a holder could clear.</h3>
             <p className="mt-3 max-w-md text-sm text-muted">
