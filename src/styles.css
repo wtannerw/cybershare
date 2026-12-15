@@ -163,6 +163,19 @@ header nav a.text-fg::after {
   transform: scale(1.05);
   filter: brightness(1.08) saturate(1.05);
 }
+
+.paint-sheen {
+  background: linear-gradient(102deg, transparent 42%, rgb(255 236 205 / 0.22) 50%, transparent 58%);
+  mix-blend-mode: soft-light;
+  transform: translateX(55%);
+  animation: paint 8.5s ease-in-out infinite;
+}
+@keyframes paint {
+  0%, 22% { transform: translateX(55%); opacity: 0; }
+  38% { opacity: 1; }
+  68% { transform: translateX(-48%); opacity: 0.85; }
+  84%, 100% { transform: translateX(-62%); opacity: 0; }
+}
 .relative:has(> a.absolute) h2,
 .shot h1 {
   transition: color 280ms ease;

@@ -23,8 +23,12 @@ function Share() {
           Each cab is issued as one thousand shares. A holding conveys nothing beyond the holder’s fraction of that cab’s monthly remainder.
         </p>
         <dl className="mt-8 divide-y divide-white/15 border-t border-white/15">
-          {LINES.map(([term, means]) => (
-            <div key={term + means} className="grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-10">
+          {LINES.map(([term, means], i) => (
+            <div
+              key={term + means}
+              className="rise grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-10"
+              style={{ animationDelay: `${i * 170}ms` }}
+            >
               <dt className="text-[0.65rem] tracking-[0.22em] text-champagne uppercase">{term}</dt>
               <dd className="font-display text-2xl leading-tight md:text-3xl">{means}</dd>
             </div>

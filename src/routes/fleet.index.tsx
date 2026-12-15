@@ -3,6 +3,7 @@ import { Shell } from "@/components/shell";
 import { CABS } from "@/lib/fleet";
 import { decodeHeld, holdingTotals, readHeldSearch, withHeld } from "@/lib/held";
 import { Parallax } from "@/components/parallax";
+import { Figure } from "@/components/figure";
 import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/fleet/")({
@@ -36,9 +37,9 @@ function Book() {
                 </p>
                 <h2 className="mt-2 font-display text-5xl leading-none md:text-6xl">{cab.name}</h2>
                 <p className="mt-4 text-sm tracking-wide text-fg/80">
-                  ${cab.price}/share
+                  <Figure value={`$${cab.price}`} />/share
                   <span className="mx-2 text-white/30">/</span>
-                  ${cab.pool.toLocaleString()}/mo{cab.status === "Funding" ? " projected" : ""}
+                  <Figure value={`$${cab.pool.toLocaleString()}`} />/mo{cab.status === "Funding" ? " projected" : ""}
                   <span className="mx-2 text-white/30">/</span>
                   {cab.status}
                 </p>

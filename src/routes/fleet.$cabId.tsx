@@ -4,6 +4,7 @@ import { Shell } from "@/components/shell";
 import { CABS } from "@/lib/fleet";
 import { addPurchase, decodeHeld, readHeldSearch, withHeld } from "@/lib/held";
 import { Parallax } from "@/components/parallax";
+import { Figure } from "@/components/figure";
 import { Photo } from "@/lib/photo";
 
 export const Route = createFileRoute("/fleet/$cabId")({
@@ -81,7 +82,9 @@ function PurchaseForm({
               ].map(([label, value], i, lines) => (
                 <div key={label} className="flex items-baseline justify-between gap-4 py-3 md:block md:border-l md:border-white/20 md:px-4 md:py-3 md:first:border-l-0 md:first:pl-0">
                   <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
-                  <dd className={`font-display text-2xl whitespace-nowrap tabular-nums md:mt-2 md:text-[1.7rem] ${i === lines.length - 1 ? "text-champagne" : ""}`}>{value}</dd>
+                  <dd className={`font-display text-2xl whitespace-nowrap tabular-nums md:mt-2 md:text-[1.7rem] ${i === lines.length - 1 ? "text-champagne" : ""}`}>
+                    <Figure value={value} />
+                  </dd>
                 </div>
               ))}
             </dl>

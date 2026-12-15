@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Figure } from "@/components/figure";
 import { Parallax } from "@/components/parallax";
 import { YearChart } from "@/components/year-chart";
 import { Shell } from "@/components/shell";
@@ -30,6 +31,7 @@ function Atelier() {
             className="h-full w-full object-cover object-center"
           />
         </Parallax>
+        <div aria-hidden className="paint-sheen pointer-events-none absolute inset-y-0 right-0 left-[34%] z-[5]" />
         <div className="relative z-10 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 pt-40 pb-10 md:px-8 md:pt-36">
           <div className="rise max-w-3xl">
             <p className="eyebrow">Private fleet equity</p>
@@ -84,7 +86,9 @@ function Atelier() {
             {LEDGER.map(([label, value], i) => (
               <div key={label} className="flex items-baseline justify-between gap-4 py-3.5 md:block md:border-l md:border-white/20 md:px-6 md:py-5 md:first:border-l-0 md:first:pl-0">
                 <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
-                <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>{value}</dd>
+                <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LEDGER.length - 1 ? "text-champagne" : ""}`}>
+                  <Figure value={value} />
+                </dd>
               </div>
             ))}
           </dl>

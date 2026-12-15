@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Figure } from "@/components/figure";
 import { Shell } from "@/components/shell";
 import { Parallax } from "@/components/parallax";
 import { Photo } from "@/lib/photo";
@@ -49,7 +50,7 @@ export function Cut() {
                 >
                   <dt className="text-[0.62rem] tracking-[0.16em] text-champagne/90 uppercase">{label}</dt>
                   <dd className={`font-display text-2xl tabular-nums md:mt-2 md:text-4xl ${i === LINES.length - 1 ? "text-champagne" : ""}`}>
-                    {value}
+                    <Figure value={value} />
                   </dd>
                 </div>
               ))}
@@ -63,7 +64,8 @@ export function Cut() {
           <div>
             <p className="eyebrow">Five percent of Aureum 001</p>
             <p className="mt-4 font-display text-7xl leading-none tabular-nums md:text-8xl">
-              $167<span className="text-3xl text-muted"> / mo</span>
+              <Figure value="$167" />
+              <span className="text-3xl text-muted"> / mo</span>
             </p>
             <p className="mt-5 max-w-sm text-sm text-muted">
               Not an offer to sell a security. The figure exists so the equation is visible before a real allocation opens.
