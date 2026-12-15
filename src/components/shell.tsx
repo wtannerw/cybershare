@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { Snow } from "@/components/snow";
 
 const LINKS = [
   { href: "/", label: "ATELIER", on: (path: string) => path === "/" },
@@ -33,6 +34,7 @@ export function Shell({
         </div>
       </header>
       {children}
+      <Snow />
     </div>
   );
 }
